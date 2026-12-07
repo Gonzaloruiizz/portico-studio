@@ -1,0 +1,368 @@
+/* Web de Barrio. Idea visual: una calle de Benidorm.
+   Placa de azulejo como marca, toldos de rayas sobre cada web de muestra y un sol detrás del móvil. */
+
+:root {
+  --cal: #F3F5F1;        /* pared encalada */
+  --papel: #FFFFFF;
+  --tinta: #101B3A;      /* azul casi negro de rótulo */
+  --azulejo: #1B46B8;    /* cobalto de las placas de calle */
+  --azulejo-claro: #DCE6FB;
+  --sol: #F4B62A;
+  --wa: #0F7A43;         /* verde de WhatsApp, oscurecido para que el texto blanco se lea */
+  --gris: #4B5670;
+
+  --titulos: "Bricolage Grotesque", "Arial Narrow", Arial, sans-serif;
+  --texto: "Atkinson Hyperlegible", Verdana, Arial, sans-serif;
+
+  --ancho: 1120px;
+  --hueco: clamp(3.5rem, 8vw, 6.5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--cal);
+  color: var(--tinta);
+  font-family: var(--texto);
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+[hidden] { display: none !important; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3 {
+  font-family: var(--titulos);
+  font-stretch: 80%;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+h1 { font-size: clamp(2.6rem, 6.4vw, 4.75rem); }
+h2 { font-size: clamp(2rem, 4.2vw, 3rem); }
+h3 { font-size: 1.45rem; line-height: 1.1; letter-spacing: -0.005em; }
+
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--sol);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.ancho { width: min(var(--ancho), 100% - 2.5rem); margin-inline: auto; }
+
+section[id] { scroll-margin-top: 4.5rem; }
+
+.salto {
+  position: absolute; left: 1rem; top: -4rem;
+  background: var(--tinta); color: #fff; padding: .6rem 1rem; border-radius: 8px; z-index: 20;
+}
+.salto:focus { top: 1rem; }
+
+/* ---------- Botones ---------- */
+
+.boton {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: .7rem 1.15rem;
+  border: 2px solid transparent; border-radius: 10px;
+  font: 700 1rem/1.2 var(--texto);
+  text-decoration: none; text-align: center;
+  transition: transform .15s ease, background-color .15s ease;
+}
+.boton:active { transform: translateY(1px); }
+.boton--grande { min-height: 56px; padding: .9rem 1.5rem; font-size: 1.125rem; }
+
+.boton--wa { background: var(--wa); color: #fff; }
+.boton--wa:hover { background: #0B6235; }
+
+.boton--linea { border-color: var(--tinta); color: var(--tinta); }
+.boton--linea:hover { background: var(--tinta); color: #fff; }
+
+.boton--claro { background: #fff; color: var(--tinta); }
+.boton--claro:hover { background: var(--azulejo-claro); }
+
+.enlace {
+  font-weight: 700; color: var(--azulejo);
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px;
+}
+.enlace:hover { color: var(--tinta); }
+
+/* ---------- Cabecera ---------- */
+
+.cabecera {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--cal) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(16, 27, 58, .1);
+}
+.cabecera__fila {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding-block: .7rem;
+}
+.cabecera__nav { display: flex; gap: 1.75rem; }
+.cabecera__nav a { text-decoration: none; font-size: 1rem; }
+.cabecera__nav a:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+
+/* La marca es una placa de calle de azulejo */
+.placa {
+  display: inline-flex; flex-direction: column; align-items: center;
+  padding: .3rem .8rem .35rem;
+  background: var(--papel);
+  border: 3px solid var(--azulejo);
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 2px var(--papel), inset 0 0 0 3px var(--azulejo);
+  color: var(--azulejo);
+  text-decoration: none; line-height: 1; white-space: nowrap;
+}
+.placa__texto { font: 800 1.2rem/1 var(--titulos); font-stretch: 78%; letter-spacing: .005em; }
+.placa__lugar { font-size: .72rem; margin-top: .15rem; letter-spacing: .04em; }
+
+/* ---------- Portada ---------- */
+
+.portada { padding-block: clamp(2.5rem, 6vw, 5rem) var(--hueco); overflow: hidden; }
+.portada__rejilla {
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+  gap: clamp(2rem, 5vw, 4.5rem); align-items: center;
+}
+.portada__entrada { margin-top: 1.5rem; font-size: 1.3rem; line-height: 1.45; max-width: 34em; }
+.portada__promesa {
+  margin-top: 1.25rem; max-width: 30em;
+  padding-left: 1rem; border-left: 5px solid var(--sol);
+  font-weight: 700;
+}
+.portada__estreno { margin-top: 1.25rem; }
+.portada__estreno a {
+  display: inline-block; padding: .35rem .8rem;
+  background: var(--sol); color: var(--tinta);
+  font-weight: 700; font-size: 1rem; text-decoration: none;
+  transform: rotate(-1deg);
+}
+.portada__estreno a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.portada__botones { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .8rem; }
+
+.movil { margin: 0; position: relative; justify-self: center; }
+.movil::before {            /* el sol */
+  content: ""; position: absolute; z-index: 0;
+  width: 135%; aspect-ratio: 1; border-radius: 50%;
+  background: var(--sol);
+  left: 50%; top: 46%; transform: translate(-42%, -50%);
+}
+.movil__marco {
+  position: relative; z-index: 1;
+  width: min(290px, 70vw); aspect-ratio: 290 / 590;
+  border: 10px solid var(--tinta); border-radius: 40px;
+  background: var(--tinta); overflow: hidden;
+  transform: rotate(2.5deg);
+  box-shadow: 0 34px 50px -28px rgba(16, 27, 58, .65);
+}
+.movil__pantalla { height: 100%; overflow: hidden; border-radius: 30px; container-type: size; background: #fff; }
+.movil__pantalla img { width: 100%; animation: recorrer 70s ease-in-out 1.2s infinite alternate; }
+.movil figcaption {
+  position: relative; z-index: 1; margin-top: 1.4rem;
+  font-size: .95rem; text-align: center; max-width: 18em; margin-inline: auto;
+}
+
+@keyframes recorrer {
+  to { transform: translateY(calc(-100% + 100cqh)); }
+}
+
+/* ---------- La calle: webs de muestra ---------- */
+
+.calle { background: var(--papel); padding-block: var(--hueco); }
+.calle__nota { margin-top: 1rem; max-width: 40em; color: var(--gris); }
+
+.locales {
+  margin-top: 3rem;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.75rem, 3.5vw, 3rem);
+}
+
+.local { display: flex; flex-direction: column; }
+.local--restaurante { --toldo: #A8492A; }
+.local--panaderia   { --toldo: #1E3A8A; }
+.local--taller      { --toldo: #C4362C; }
+
+.local__rotulo {
+  order: -1;
+  background: var(--tinta); color: #fff;
+  padding: .55rem 1rem; border-radius: 8px 8px 0 0;
+  font: 700 1.15rem/1.1 var(--titulos); font-stretch: 78%; letter-spacing: .02em;
+  text-align: center;
+}
+
+.toldo {
+  position: relative; z-index: 2; height: 46px;
+  margin-inline: -8px;
+  background: repeating-linear-gradient(90deg, var(--toldo) 0 30px, #fff 30px 60px);
+  box-shadow: 0 2px 0 rgba(16, 27, 58, .12);
+}
+.toldo::after {             /* el volante ondulado del toldo */
+  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 16px;
+  background:
+    radial-gradient(circle at 15px 0, var(--toldo) 15px, transparent 15.6px) 0 0 / 60px 16px repeat-x,
+    radial-gradient(circle at 45px 0, #fff 15px, transparent 15.6px) 0 0 / 60px 16px repeat-x;
+  filter: drop-shadow(0 4px 3px rgba(16, 27, 58, .28));
+}
+
+.local__escaparate {
+  display: block; position: relative; z-index: 1;
+  border: 6px solid var(--tinta); border-top: 0;
+  background: var(--tinta);
+  overflow: hidden;
+}
+.local__escaparate img { width: 100%; transition: transform .5s ease; }
+.local__escaparate:hover img { transform: scale(1.03); }
+
+.local__ficha { padding-top: 1.4rem; display: flex; flex-direction: column; flex: 1; }
+.local__ficha ul { margin: .8rem 0 1.2rem; display: grid; gap: .45rem; font-size: 1.02rem; color: var(--gris); }
+.local__ficha li { padding-left: 1.2rem; position: relative; }
+.local__ficha li::before {
+  content: ""; position: absolute; left: 0; top: .62em;
+  width: .5rem; height: .5rem; border-radius: 50%; background: var(--toldo);
+}
+.local__ficha .enlace { margin-top: auto; align-self: flex-start; }
+
+/* ---------- Precios: panel de azulejos ---------- */
+
+.precios { padding-block: var(--hueco); }
+.precios__rejilla {
+  margin-top: 2.5rem;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem;
+}
+.tarifa {
+  background: var(--papel);
+  border: 3px solid var(--azulejo);
+  box-shadow: inset 0 0 0 4px var(--papel), inset 0 0 0 5px var(--azulejo);
+  border-radius: 8px;
+  padding: 1.8rem 1.6rem 1.9rem;
+}
+.tarifa h3 { color: var(--azulejo); }
+.tarifa__precio {
+  margin-top: .6rem;
+  font: 800 3.4rem/1 var(--titulos); font-stretch: 76%; letter-spacing: -0.02em;
+}
+.tarifa__precio span { font: 400 1.05rem/1 var(--texto); letter-spacing: 0; color: var(--gris); }
+.tarifa__para { margin-top: .5rem; color: var(--gris); font-size: 1rem; }
+.tarifa ul { margin-top: 1.2rem; padding-top: 1.2rem; border-top: 2px dotted var(--azulejo); display: grid; gap: .5rem; font-size: 1.02rem; }
+.tarifa--mes { background: var(--azulejo-claro); box-shadow: inset 0 0 0 4px var(--azulejo-claro), inset 0 0 0 5px var(--azulejo); }
+
+/* cartel de oferta, como los que se pegan en el cristal */
+.cartel {
+  margin: 2.5rem 0 0 auto; max-width: 30rem;
+  background: var(--sol); color: var(--tinta);
+  padding: 1.3rem 1.5rem 1.4rem;
+  transform: rotate(-1.6deg);
+  box-shadow: 0 14px 24px -16px rgba(16, 27, 58, .6);
+  position: relative;
+}
+.cartel::before {           /* la cinta adhesiva */
+  content: ""; position: absolute; top: -12px; left: 50%;
+  width: 92px; height: 24px; transform: translateX(-50%) rotate(2deg);
+  background: rgba(255, 255, 255, .72); box-shadow: 0 1px 2px rgba(16, 27, 58, .18);
+}
+.cartel__titulo { font: 800 1.7rem/1 var(--titulos); font-stretch: 78%; margin-bottom: .5rem; }
+.cartel strong { font-size: 1.25em; white-space: nowrap; }
+
+.precios__pago { margin-top: 2rem; color: var(--gris); max-width: 36em; }
+
+/* ---------- Pasos ---------- */
+
+.pasos { background: var(--papel); padding-block: var(--hueco); }
+.pasos__lista {
+  margin-top: 2.5rem; counter-reset: paso;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem;
+}
+.pasos__lista li { counter-increment: paso; border-top: 4px solid var(--tinta); padding-top: 1rem; }
+.pasos__lista li::before {
+  content: counter(paso);
+  display: block; margin-bottom: .4rem;
+  font: 800 3.2rem/1 var(--titulos); font-stretch: 76%; color: var(--azulejo);
+}
+.pasos__lista p { margin-top: .6rem; color: var(--gris); font-size: 1.02rem; }
+
+/* ---------- Dudas ---------- */
+
+.dudas { padding-block: var(--hueco); }
+.dudas__rejilla { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+.dudas__lista details { border-bottom: 2px solid rgba(16, 27, 58, .16); }
+.dudas__lista details:first-child { border-top: 2px solid rgba(16, 27, 58, .16); }
+.dudas__lista summary {
+  cursor: pointer; list-style: none;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 1.1rem 0; font-weight: 700; font-size: 1.15rem;
+}
+.dudas__lista summary::-webkit-details-marker { display: none; }
+.dudas__lista summary::after {
+  content: "+"; flex: none;
+  font: 500 1.9rem/1 var(--titulos); color: var(--azulejo);
+  transition: transform .2s ease;
+}
+.dudas__lista details[open] summary::after { transform: rotate(45deg); }
+.dudas__lista details p { padding-bottom: 1.3rem; max-width: 36em; color: var(--gris); }
+
+/* ---------- Contacto ---------- */
+
+.contacto { padding-block: 0 var(--hueco); }
+.contacto__caja {
+  background: var(--azulejo); color: #fff;
+  border-radius: 14px;
+  padding: clamp(2.2rem, 6vw, 4.2rem) clamp(1.4rem, 5vw, 4rem);
+  box-shadow: inset 0 0 0 6px var(--azulejo), inset 0 0 0 8px rgba(255, 255, 255, .55);
+}
+.contacto__caja > p { margin-top: 1rem; font-size: 1.25rem; max-width: 30em; }
+.contacto__botones { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .8rem; }
+.contacto .boton--wa { background: #fff; color: var(--wa); }
+.contacto .boton--wa:hover { background: #E7F6EC; }
+.contacto .boton--claro { background: transparent; color: #fff; border-color: #fff; }
+.contacto .boton--claro:hover { background: rgba(255, 255, 255, .14); }
+.contacto__caja > .pendiente {
+  margin-top: 1.4rem; font-size: 1rem;
+  background: var(--sol); color: var(--tinta); display: inline-block; padding: .4rem .8rem; border-radius: 6px;
+}
+.contacto__caja > .pendiente[hidden] { display: none; }
+
+/* ---------- Pie ---------- */
+
+.pie { border-top: 1px solid rgba(16, 27, 58, .14); padding-block: 1.6rem; font-size: .95rem; color: var(--gris); }
+.pie__fila { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; }
+
+/* ---------- Pantallas estrechas ---------- */
+
+@media (max-width: 900px) {
+  .cabecera__nav { display: none; }
+  .portada__rejilla { grid-template-columns: 1fr; }
+  .movil { margin-top: 1rem; }
+  .locales { grid-template-columns: 1fr; max-width: 34rem; gap: 3.5rem; }
+  .precios__rejilla { grid-template-columns: 1fr; max-width: 30rem; }
+  .cartel { margin-inline: auto; }
+  .pasos__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dudas__rejilla { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 520px) {
+  body { font-size: 1.0625rem; }
+  .cabecera .boton--wa { padding-inline: .8rem; font-size: .95rem; }
+  .placa__texto { font-size: 1.05rem; }
+  .solo-ancho { display: none; }
+  .portada__entrada { font-size: 1.15rem; }
+  .portada__botones .boton, .contacto__botones .boton { width: 100%; }
+  .pasos__lista { grid-template-columns: 1fr; }
+  .toldo { margin-inline: -5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .movil__pantalla img { animation: none; }
+  .boton, .local__escaparate img, .dudas__lista summary::after { transition: none; }
+}

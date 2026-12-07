@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Miga Bakery · Fresh bread and pastries in central Benidorm</title>
+<meta name="description" content="Forn La Miga: country bread, cocas, pastries and cakes to order on calle de Ejemplo 4-6, in central Benidorm. Open from 7 am.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1F3A8A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="La Miga Bakery · Benidorm">
+<meta property="og:description" content="Fresh bread, cocas, pastries and cakes to order in central Benidorm.">
+<!-- og:image: add an absolute URL when publishing -->
+<link rel="alternate" hreflang="es" href="index.html">
+<link rel="alternate" hreflang="en" href="en.html">
+<link rel="alternate" hreflang="x-default" href="index.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Zilla+Slab:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add("js");</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Bakery",
+  "name": "Panadería La Miga",
+  "alternateName": ["Forn La Miga", "La Miga Bakery"],
+  "telephone": "+34 600 00 00 00",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Calle de Ejemplo, 12",
+    "addressLocality": "Benidorm",
+    "postalCode": "03501",
+    "addressRegion": "Alicante",
+    "addressCountry": "ES"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": 38.5411, "longitude": -0.1225 },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "07:00", "closes": "15:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "17:00", "closes": "21:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "07:00", "closes": "15:00" }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="salto" href="#principal">Skip to content</a>
+
+<header class="cabecera" id="cabecera">
+  <div class="aviso-propuesta">Sample website. Invented business: the name, address and phone number are not real.</div>
+  <div class="contenedor cabecera__fila">
+    <a class="marca" href="#principal">
+      <span class="marca__nombre">La Miga</span>
+      <span class="marca__oficio" lang="ca">Forn de pa i dolços</span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-movil">Menu</button>
+
+    <nav class="nav" id="menu-movil" aria-label="Main">
+      <a href="#obrador">What we bake</a>
+      <a href="#encargos">Orders</a>
+      <a href="#donde">Opening hours and address</a>
+    </nav>
+
+    <div class="cabecera__acciones">
+      <div class="idioma" role="group" aria-label="Language">
+        <a href="index.html" hreflang="es" lang="es">ES</a>
+        <a href="en.html" hreflang="en" aria-current="true" lang="en">EN</a>
+      </div>
+      <a class="boton boton--tinta" href="tel:+34600000000">Call</a>
+    </div>
+  </div>
+</header>
+
+<main id="principal">
+
+  <section class="hero" aria-labelledby="titular">
+    <div class="hero__foto">
+      <img src="img/hero.jpg" width="1152" height="768" alt="Wooden shelves full of freshly baked bread next to the bakery window" fetchpriority="high">
+      <div class="sello" id="sello" data-estado="abierto">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <defs><path id="curva-sello" d="M50,50 m-41,0 a41,41 0 1,1 82,0 a41,41 0 1,1 -82,0"/></defs>
+          <circle class="sello__anillo" cx="50" cy="50" r="47"/>
+          <text class="sello__curva"><textPath href="#curva-sello" textLength="250" lengthAdjust="spacing">FORN DE PA I DOLÇOS · LA MIGA · BENIDORM ·</textPath></text>
+        </svg>
+        <p class="sello__centro" role="status">
+          <span class="sello__estado">Fresh bread</span>
+          <span class="sello__detalle">from 7 am</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="hero__texto papel">
+      <div class="contenedor">
+        <h1 id="titular">Fresh bread and old-school pastries</h1>
+        <p class="hero__sub">
+          We bake every morning in the centre of Benidorm:
+          country bread, cocas, pastries and cakes to order.
+        </p>
+        <div class="hero__acciones">
+          <a class="boton boton--tinta" href="#encargos">Order a cake</a>
+          <a class="boton boton--hueco" href="tel:+34600000000">Call +34 600 00 00 00</a>
+        </div>
+        <p class="hero__nota"><strong>Open from 7:00</strong>, Monday to Saturday.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="obrador" aria-labelledby="t-obrador">
+    <div class="contenedor">
+      <div class="encabezado">
+        <h2 id="t-obrador">Fresh from the oven</h2>
+        <p>Everyday bread and seasonal treats, made in our own bakehouse.</p>
+      </div>
+
+      <div class="obrador">
+        <article class="destacado">
+          <img src="img/tarta.jpg" width="832" height="832" alt="Cream cake topped with fresh strawberries on a white cake stand" loading="lazy">
+          <h3>Cakes to order</h3>
+          <p>
+            For birthdays, communions or just because. Tell us the flavour, how many people
+            and the day, and it will be ready for you to collect.
+          </p>
+          <p><a class="boton boton--hueco" href="#encargos">Order a cake</a></p>
+        </article>
+
+        <div>
+          <ul class="productos">
+            <li class="producto">
+              <img src="img/pan.jpg" width="832" height="832" alt="" loading="lazy">
+              <div>
+                <h3>Country bread</h3>
+                <p>Crusty outside, soft inside. Still good the next day.</p>
+              </div>
+            </li>
+            <li class="producto">
+              <img src="img/bolleria.jpg" width="832" height="832" alt="" loading="lazy">
+              <div>
+                <h3>Pastries</h3>
+                <p>Croissants, ensaimadas and napolitanas, baked first thing in the morning.</p>
+              </div>
+            </li>
+            <li class="producto">
+              <img src="img/coca.jpg" width="832" height="832" alt="" loading="lazy">
+              <div>
+                <h3>Cocas</h3>
+                <p>Coca de llanda and seasonal cocas: the traditional Valencian sponge cakes locals have with their afternoon coffee.</p>
+              </div>
+            </li>
+            <li class="producto">
+              <img src="img/empanadas.jpg" width="832" height="832" alt="" loading="lazy">
+              <div>
+                <h3>Pasties and savoury bakes</h3>
+                <p>Take some to the beach, or have dinner sorted without turning on the oven.</p>
+              </div>
+            </li>
+            <li class="producto">
+              <img src="img/roscon.jpg" width="832" height="832" alt="" loading="lazy">
+              <div>
+                <h3>Roscón de Reyes <span class="producto__temporada">at Christmas</span></h3>
+                <p>The Spanish Three Kings cake, our most requested in December. Best to order a few days ahead.</p>
+              </div>
+            </li>
+          </ul>
+          <p class="obrador__nota">What we have changes with the day and the season. Looking for something in particular? Give us a call before you come.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--gris" id="encargos" aria-labelledby="t-encargos">
+    <div class="contenedor">
+      <div class="encargo">
+        <div>
+          <div class="encabezado">
+            <h2 id="t-encargos">Order your cake</h2>
+            <p>We also take orders for cocas, roscones and pastry trays for meetings.</p>
+          </div>
+          <ol class="pasos">
+            <li>
+              <div>
+                <h3>Tell us what you need</h3>
+                <p>Fill in the form or call us: what, for how many people and which day.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>We call you to confirm</h3>
+                <p>We agree the flavour, decoration and price with you.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Collect it from the shop</h3>
+                <p>It will be ready on the day and at the time we agree.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <form class="formulario" id="form-encargo" novalidate>
+          <div class="campo--doble">
+            <div class="campo">
+              <label for="nombre">Name</label>
+              <input type="text" id="nombre" name="nombre" required autocomplete="name" aria-describedby="error-nombre">
+              <span class="error-campo" id="error-nombre"></span>
+            </div>
+            <div class="campo">
+              <label for="telefono">Phone</label>
+              <input type="tel" id="telefono" name="telefono" required autocomplete="tel" inputmode="tel" aria-describedby="error-telefono">
+              <span class="error-campo" id="error-telefono"></span>
+            </div>
+          </div>
+
+          <div class="campo--doble">
+            <div class="campo">
+              <label for="producto">What would you like to order?</label>
+              <select id="producto" name="producto" required aria-describedby="error-producto">
+                <option value="">Choose an option</option>
+                <option>Cake</option>
+                <option>Coca</option>
+                <option>Roscón de Reyes</option>
+                <option>Pastry tray</option>
+                <option>Something else</option>
+              </select>
+              <span class="error-campo" id="error-producto"></span>
+            </div>
+            <div class="campo">
+              <label for="raciones">How many people?</label>
+              <select id="raciones" name="raciones" required aria-describedby="error-raciones">
+                <option value="">Choose an option</option>
+                <option>4 to 6</option>
+                <option>8 to 10</option>
+                <option>12 to 15</option>
+                <option>20 or more</option>
+              </select>
+              <span class="error-campo" id="error-raciones"></span>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="fecha">Collection day</label>
+            <input type="date" id="fecha" name="fecha" required aria-describedby="error-fecha">
+            <span class="error-campo" id="error-fecha"></span>
+          </div>
+
+          <div class="campo">
+            <label for="detalles">Details <span class="opcional">(optional)</span></label>
+            <textarea id="detalles" name="detalles" rows="3" placeholder="Flavour, decoration, allergies…"></textarea>
+          </div>
+
+          <button class="boton boton--tinta" type="submit">Send order</button>
+          <p class="formulario__nota">We will call you to confirm your order before we start on it. We only use your details for that.</p>
+          <div class="exito" id="exito" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="desayunos" aria-labelledby="t-desayunos">
+    <div class="contenedor">
+      <div>
+        <h2 id="t-desayunos">Breakfast for the office or your apartment?</h2>
+        <p>We put together pastry trays and deliver breakfasts. Call us the day before and we will sort it out.</p>
+      </div>
+      <a class="boton" href="tel:+34600000000">Call +34 600 00 00 00</a>
+    </div>
+  </section>
+
+  <section class="seccion" id="donde" aria-labelledby="t-donde">
+    <div class="contenedor">
+      <div class="encabezado">
+        <h2 id="t-donde">Find us</h2>
+      </div>
+      <div class="donde">
+        <div>
+          <p class="direccion"><strong>Calle de Ejemplo, 12</strong>03501 Benidorm, Alicante</p>
+
+          <table class="horario" id="horario">
+            <caption>Opening hours</caption>
+            <tbody>
+              <tr data-dia="1"><th scope="row">Monday</th><td>7 am–3 pm and 5–9 pm</td></tr>
+              <tr data-dia="2"><th scope="row">Tuesday</th><td>7 am–3 pm and 5–9 pm</td></tr>
+              <tr data-dia="3"><th scope="row">Wednesday</th><td>7 am–3 pm and 5–9 pm</td></tr>
+              <tr data-dia="4"><th scope="row">Thursday</th><td>7 am–3 pm and 5–9 pm</td></tr>
+              <tr data-dia="5"><th scope="row">Friday</th><td>7 am–3 pm and 5–9 pm</td></tr>
+              <tr data-dia="6"><th scope="row">Saturday</th><td>7 am–3 pm</td></tr>
+              <tr data-dia="0"><th scope="row">Sundays and holidays</th><td>Please call to check</td></tr>
+            </tbody>
+          </table>
+
+          <div class="acciones-fila">
+            <a class="boton boton--tinta" href="tel:+34600000000">Call +34 600 00 00 00</a>
+            <a class="boton boton--hueco" href="https://www.google.com/maps/search/?api=1&amp;query=Benidorm" target="_blank" rel="noopener">Get directions</a>
+          </div>
+        </div>
+
+        <div class="mapa papel" id="mapa">
+          <div>
+            <button class="mapa__boton" type="button" id="cargar-mapa">Show the map</button>
+            <p class="mapa__nota">The map only loads when you tap, so the page stays fast on your phone.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie papel">
+  <div class="contenedor">
+    <div class="pie__rejilla">
+      <div>
+        <span class="marca__nombre">La Miga</span>
+        <p><span lang="ca">Forn de pa i dolços</span>. Bakery and cake shop in central Benidorm.</p>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li>Calle de Ejemplo, 12</li>
+          <li>03501 Benidorm, Alicante</li>
+          <li><a href="tel:+34600000000">+34 600 00 00 00</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Opening hours</h2>
+        <ul>
+          <li>Monday to Friday: 7 am–3 pm and 5–9 pm</li>
+          <li>Saturday: 7 am–3 pm</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pie__legal">
+      <span>© 2026 Panadería La Miga</span>
+      <span>Legal notice, privacy and cookies</span>
+      <span>Sample website: sample text and photos.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
