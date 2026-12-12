@@ -9,8 +9,8 @@
   --azul: #2443FF;
   --azul-oscuro: #1730D6;
 
-  --titulos: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
-  --texto: Inter, "Helvetica Neue", Arial, sans-serif;
+  --titulos: "Inter Tight", "Inter Tight respaldo", "Helvetica Neue", Arial, sans-serif;
+  --texto: Inter, "Inter respaldo", "Helvetica Neue", Arial, sans-serif;
 
   --hueco: clamp(4.5rem, 10vw, 8.5rem);   /* aire entre secciones */
 }
@@ -27,6 +27,7 @@ img { display: block; max-width: 100%; height: auto; }
 h1, h2, h3, p, ul, ol, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 a { color: inherit; }
+h1, h2, h3, p, a, li, label { overflow-wrap: break-word; }   /* con la letra muy grande, antes partir que salirse */
 
 h1, h2, h3 { font-family: var(--titulos); font-weight: 600; text-wrap: balance; }
 h1 { font-size: clamp(2.75rem, 7vw, 5.5rem); line-height: .98; letter-spacing: -.035em; }
@@ -47,11 +48,12 @@ h3 { font-size: 1.35rem; line-height: 1.2; letter-spacing: -.02em; }
 
 .boton {
   display: inline-flex; align-items: center; justify-content: center;
-  padding: .7rem 1.15rem; border-radius: 10px; border: 1.5px solid transparent;
+  min-height: 2.75rem; padding: .7rem 1.25rem; border-radius: 10px; border: 1.5px solid transparent;
   font: 600 1rem/1.2 var(--titulos); letter-spacing: -.01em; text-decoration: none; white-space: nowrap;
   transition: background-color .15s ease, color .15s ease, border-color .15s ease;
 }
-.boton--grande { padding: 1rem 1.6rem; font-size: 1.1rem; border-radius: 12px; }
+.boton:active { transform: translateY(1px); }
+.boton--grande { padding: 1rem 2rem; font-size: 1.1rem; border-radius: 12px; }
 .boton--azul { background: var(--azul); color: var(--blanco); }
 .boton--azul:hover { background: var(--azul-oscuro); }
 .boton--linea { border-color: var(--negro); }
@@ -110,11 +112,23 @@ h3 { font-size: 1.35rem; line-height: 1.2; letter-spacing: -.02em; }
   background: var(--gris);
 }
 /* la captura empieza en la foto: la cabecera de la muestra quedaría cortada por la curva */
+.arco__puerta picture { display: block; }
 .arco__puerta img { width: 100%; transform: translateY(-1.65%); animation: recorrer 70s ease-in-out 1.2s infinite alternate; }
 .arco figcaption {
   padding-top: 1rem; border-top: 1.5px solid var(--negro);
   font-size: .92rem; color: var(--plomo); text-align: center;
 }
+
+/* quien quiera leer tranquilo puede parar la captura */
+.arco__parar { position: absolute; opacity: 0; pointer-events: none; }
+.arco label {
+  display: block; width: fit-content; margin: .35rem auto 0; padding: .35rem .6rem; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 4px;
+}
+.arco label:hover, .arco__parar:checked ~ figcaption label { color: var(--negro); }
+.arco__parar:checked ~ .arco__marco img { animation-play-state: paused; }
+.arco__parar:checked ~ figcaption label { font-weight: 600; text-decoration-thickness: 2px; }
+.arco__parar:focus-visible ~ figcaption label { outline: 3px solid var(--azul); outline-offset: 2px; border-radius: 4px; }
 
 @keyframes recorrer {
   to { transform: translateY(calc(-100% + 100cqh)); }
@@ -191,7 +205,8 @@ h3 { font-size: 1.35rem; line-height: 1.2; letter-spacing: -.02em; }
   background: var(--negro); color: var(--blanco); border-radius: 14px;
 }
 .estreno__titulo { font: 600 1.35rem/1.2 var(--titulos); letter-spacing: -.02em; }
-.estreno p:last-child { color: #C9CACD; max-width: 46em; }
+.estreno p:not(.estreno__titulo) { color: #C9CACD; max-width: 46em; }
+.estreno .boton { grid-column: 2; justify-self: start; margin-top: .9rem; }
 .estreno strong { color: var(--blanco); font-weight: 600; }
 
 /* ---------- Cómo se hace ---------- */
@@ -245,7 +260,6 @@ h3 { font-size: 1.35rem; line-height: 1.2; letter-spacing: -.02em; }
 .contacto h2 { font-size: clamp(2.75rem, 7vw, 5.5rem); letter-spacing: -.035em; line-height: .98; }
 .contacto__caja > p { margin-top: 1.5rem; max-width: 30em; font-size: 1.2rem; color: #C9CACD; }
 .contacto__botones { margin-top: 2.25rem; display: flex; flex-wrap: wrap; gap: .8rem; }
-.contacto .pendiente { margin-top: 1.5rem; color: #FFD27A; font-size: 1rem; }
 
 /* ---------- Pie ---------- */
 
@@ -262,17 +276,18 @@ h3 { font-size: 1.35rem; line-height: 1.2; letter-spacing: -.02em; }
 
 @media (max-width: 960px) {
   .cabecera__nav { display: none; }
-  .portada__rejilla { grid-template-columns: 1fr; }
+  .portada__rejilla { grid-template-columns: minmax(0, 1fr); }
   .arco { width: min(340px, 74vw); }
-  .titular, .estudio__rejilla, .dudas__rejilla { grid-template-columns: 1fr; }
-  .muestras__rejilla { grid-template-columns: 1fr; gap: 3rem; }
+  .titular, .estudio__rejilla, .dudas__rejilla { grid-template-columns: minmax(0, 1fr); }
+  .muestras__rejilla { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
   .muestra { max-width: 34rem; }
-  .precios__rejilla { grid-template-columns: 1fr; }
+  .precios__rejilla { grid-template-columns: minmax(0, 1fr); }
   .tarifa, .tarifa + .tarifa { padding: 2rem 0; border-left: 0; }
   .tarifa + .tarifa { border-top: 1px solid var(--linea); }
   .tarifa__para { min-height: 0; }
   .pasos__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.5rem; }
-  .estreno { grid-template-columns: 1fr; }
+  .estreno { grid-template-columns: minmax(0, 1fr); }
+  .estreno .boton { grid-column: 1; }
 }
 
 @media (max-width: 620px) {
@@ -280,13 +295,15 @@ h3 { font-size: 1.35rem; line-height: 1.2; letter-spacing: -.02em; }
   .solo-ancho { display: none; }
   .marca__arco { height: 1.5rem; }
   .marca__nombre { font-size: 1.4rem; }
+  .cabecera__fila { flex-wrap: wrap; }
   .portada__entrada { font-size: 1.1rem; }
+  .boton { white-space: normal; text-align: center; }
   .portada__botones .boton, .contacto__botones .boton { width: 100%; }
   .arco__marco { border-width: 1.25rem; }
-  .garantias { grid-template-columns: 1fr; }
+  .garantias { grid-template-columns: minmax(0, 1fr); }
   .garantias li, .garantias li + li { padding: 1.25rem 0; border-left: 0; }
   .garantias li + li { border-top: 1px solid var(--linea); }
-  .pasos__lista { grid-template-columns: 1fr; }
+  .pasos__lista { grid-template-columns: minmax(0, 1fr); }
   .pasos__lista li::before { margin-bottom: 1.2rem; }
   .estudio__texto p { font-size: 1.12rem; }
   .estreno { padding: 1.4rem 1.25rem; }
@@ -296,5 +313,6 @@ h3 { font-size: 1.35rem; line-height: 1.2; letter-spacing: -.02em; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .arco__puerta img { animation: none; }
+  .arco label { display: none; }
   .boton, .muestra__captura img, .dudas__lista summary::after { transition: none; }
 }

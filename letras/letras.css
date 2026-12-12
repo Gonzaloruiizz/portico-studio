@@ -1,0 +1,4 @@
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("inter.woff2") format("woff2"); }
+@font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 500 600; font-display: swap; src: url("inter-tight.woff2") format("woff2"); }
+@font-face { font-family: "Inter respaldo"; src: local("Arial"); size-adjust: 106.5%; ascent-override: 91.0%; descent-override: 22.7%; line-gap-override: 0.0%; }
+@font-face { font-family: "Inter Tight respaldo"; src: local("Arial"); size-adjust: 97.8%; ascent-override: 99.0%; descent-override: 24.7%; line-gap-override: 0.0%; }

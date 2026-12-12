@@ -2,9 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pórtico Studio: la página web de tu negocio, con muestra antes de pagar</title>
-<meta name="description" content="Diseño la página web de tu bar, restaurante, tienda o taller: clara, rápida y pensada para el móvil, en español y en inglés. Primero ves una muestra hecha con tu negocio; solo pagas si te gusta.">
+<meta name="description" content="Diseño la página web de tu bar, restaurante, tienda o taller: clara, rápida y pensada para el móvil. Primero ves una muestra; solo pagas si te gusta.">
 <meta name="theme-color" content="#0A0A0A">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
@@ -19,10 +20,74 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="es_ES">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&display=swap">
+<link rel="preload" href="letras/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="letras/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="letras/letras.css">
 <link rel="stylesheet" href="estilos.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://gonzaloruiizz.github.io/portico-studio/#estudio",
+   "name": "Pórtico Studio",
+   "url": "https://gonzaloruiizz.github.io/portico-studio/",
+   "logo": "https://gonzaloruiizz.github.io/portico-studio/img/apple-touch-icon.png",
+   "description": "Estudio de diseño de páginas web para bares, restaurantes, tiendas y talleres.",
+   "founder": {
+    "@type": "Person",
+    "name": "Gonzalo"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "telephone": "+34603343461",
+    "availableLanguage": [
+     "es",
+     "en"
+    ]
+   }
+  },
+  {
+   "@type": "Service",
+   "name": "Diseño de páginas web para negocios",
+   "serviceType": "Diseño web",
+   "provider": {
+    "@id": "https://gonzaloruiizz.github.io/portico-studio/#estudio"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "España"
+   },
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "Web de una página",
+     "price": "600",
+     "priceCurrency": "EUR"
+    },
+    {
+     "@type": "Offer",
+     "name": "Web con carta y reservas",
+     "price": "1200",
+     "priceCurrency": "EUR"
+    },
+    {
+     "@type": "Offer",
+     "name": "Mantenimiento",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "60",
+      "priceCurrency": "EUR",
+      "unitCode": "MON"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <a class="salto" href="#contenido">Saltar al contenido</a>
@@ -38,7 +103,7 @@
       <a href="#precios">Precios</a>
       <a href="#como">Cómo se hace</a>
     </nav>
-    <a class="boton boton--azul" data-wa href="#contacto"><span class="solo-ancho">Escríbeme por&nbsp;</span>WhatsApp</a>
+    <a class="boton boton--azul" href="https://wa.me/34603343461?text=Hola%2C%20quiero%20ver%20una%20muestra%20de%20web%20para%20mi%20negocio.%20Se%20llama%3A%20" target="_blank" rel="noopener"><span class="solo-ancho">Escríbeme por&nbsp;</span>WhatsApp</a>
   </div>
 </header>
 
@@ -57,18 +122,24 @@
           Primero te enseño una muestra hecha con tu negocio. Si no te gusta, no pagas nada.
         </p>
         <div class="portada__botones">
-          <a class="boton boton--azul boton--grande" data-wa href="#contacto">Pedir mi muestra</a>
+          <a class="boton boton--azul boton--grande" href="https://wa.me/34603343461?text=Hola%2C%20quiero%20ver%20una%20muestra%20de%20web%20para%20mi%20negocio.%20Se%20llama%3A%20" target="_blank" rel="noopener">Pedir mi muestra</a>
           <a class="boton boton--linea boton--grande" href="#muestras">Ver webs de muestra</a>
         </div>
       </div>
 
-      <figure class="arco" aria-label="Una web de muestra vista en un móvil">
+      <figure class="arco">
+        <input class="arco__parar" type="checkbox" id="parar">
         <div class="arco__marco">
           <div class="arco__puerta">
-            <img src="img/panaderia-movil.jpg" width="420" height="6554" alt="Web de muestra de una panadería recorrida de arriba abajo en un móvil">
+            <picture>
+              <source srcset="img/panaderia-movil.avif" type="image/avif">
+              <source srcset="img/panaderia-movil.webp" type="image/webp">
+              <img src="img/panaderia-movil.jpg" width="420" height="6554" alt="Web de muestra de una panadería recorrida de arriba abajo en un móvil">
+            </picture>
           </div>
         </div>
-        <figcaption>La web de muestra de una panadería, tal como se ve en un móvil.</figcaption>
+        <figcaption>La web de muestra de una panadería, tal como se ve en un móvil.
+          <label for="parar">Parar el movimiento</label></figcaption>
       </figure>
     </div>
 
@@ -95,7 +166,11 @@
 
         <article class="muestra">
           <a class="muestra__captura" href="muestras/restaurante/index.html">
-            <img src="img/restaurante-pc.jpg" width="1080" height="675" loading="lazy" alt="Portada de la web de muestra del restaurante La Barra de Levante">
+            <picture>
+              <source type="image/avif" srcset="img/restaurante-pc-540.avif 540w, img/restaurante-pc-1080.avif 1080w" sizes="(max-width: 600px) 90vw, (max-width: 960px) 34rem, 24rem">
+              <source type="image/webp" srcset="img/restaurante-pc-540.webp 540w, img/restaurante-pc-1080.webp 1080w" sizes="(max-width: 600px) 90vw, (max-width: 960px) 34rem, 24rem">
+              <img src="img/restaurante-pc.jpg" width="1080" height="675" loading="lazy" alt="Portada de la web de muestra del restaurante La Barra de Levante">
+            </picture>
           </a>
           <p class="muestra__tipo">Restaurante</p>
           <h3>La Barra de Levante</h3>
@@ -109,7 +184,11 @@
 
         <article class="muestra">
           <a class="muestra__captura" href="muestras/panaderia/index.html">
-            <img src="img/panaderia-pc.jpg" width="1080" height="675" loading="lazy" alt="Portada de la web de muestra de la panadería La Miga">
+            <picture>
+              <source type="image/avif" srcset="img/panaderia-pc-540.avif 540w, img/panaderia-pc-1080.avif 1080w" sizes="(max-width: 600px) 90vw, (max-width: 960px) 34rem, 24rem">
+              <source type="image/webp" srcset="img/panaderia-pc-540.webp 540w, img/panaderia-pc-1080.webp 1080w" sizes="(max-width: 600px) 90vw, (max-width: 960px) 34rem, 24rem">
+              <img src="img/panaderia-pc.jpg" width="1080" height="675" loading="lazy" alt="Portada de la web de muestra de la panadería La Miga">
+            </picture>
           </a>
           <p class="muestra__tipo">Panadería</p>
           <h3>La Miga</h3>
@@ -123,7 +202,11 @@
 
         <article class="muestra">
           <a class="muestra__captura" href="muestras/taller/index.html">
-            <img src="img/taller-pc.jpg" width="1080" height="675" loading="lazy" alt="Portada de la web de muestra del taller Meridiano">
+            <picture>
+              <source type="image/avif" srcset="img/taller-pc-540.avif 540w, img/taller-pc-1080.avif 1080w" sizes="(max-width: 600px) 90vw, (max-width: 960px) 34rem, 24rem">
+              <source type="image/webp" srcset="img/taller-pc-540.webp 540w, img/taller-pc-1080.webp 1080w" sizes="(max-width: 600px) 90vw, (max-width: 960px) 34rem, 24rem">
+              <img src="img/taller-pc.jpg" width="1080" height="675" loading="lazy" alt="Portada de la web de muestra del taller Meridiano">
+            </picture>
           </a>
           <p class="muestra__tipo">Taller mecánico</p>
           <h3>Talleres Meridiano</h3>
@@ -193,6 +276,7 @@
           A los tres primeros negocios, la web de una página les sale por <strong>390 €</strong>.
           A cambio, me dejáis enseñarla aquí como ejemplo y, si queréis, dejar vuestra opinión sincera.
         </p>
+        <a class="boton boton--blanco" href="https://wa.me/34603343461?text=Hola%2C%20quiero%20ver%20una%20muestra%20de%20web%20para%20mi%20negocio.%20Se%20llama%3A%20" target="_blank" rel="noopener">Pedir mi muestra</a>
       </aside>
     </div>
   </section>
@@ -228,7 +312,7 @@
       <h2 id="t-estudio">Un estudio de una sola persona</h2>
       <div class="estudio__texto">
         <p>
-          Me llamo <span data-nombre>(tu nombre)</span> y trabajo desde Benidorm. Pórtico Studio soy yo:
+          Me llamo Gonzalo y trabajo desde Benidorm. Pórtico Studio soy yo:
           hablas siempre con quien diseña y programa tu web, sin intermediarios.
         </p>
         <p>
@@ -272,10 +356,8 @@
       <h2 id="t-contacto">Pide tu muestra</h2>
       <p>Dime el nombre de tu negocio y en unos días te mando una primera versión de su web. Gratis y sin compromiso.</p>
       <div class="contacto__botones">
-        <a class="boton boton--azul boton--grande" data-wa href="#contacto">Escribir por WhatsApp</a>
-        <a class="boton boton--blanco boton--grande" data-correo href="#contacto" hidden>Escribir por correo</a>
+        <a class="boton boton--azul boton--grande" href="https://wa.me/34603343461?text=Hola%2C%20quiero%20ver%20una%20muestra%20de%20web%20para%20mi%20negocio.%20Se%20llama%3A%20" target="_blank" rel="noopener">Pedir mi muestra por WhatsApp</a>
       </div>
-      <p class="pendiente" data-pendiente hidden>Falta poner el WhatsApp en el archivo datos.js.</p>
     </div>
   </section>
 
@@ -289,7 +371,5 @@
   </div>
 </footer>
 
-<script src="datos.js"></script>
-<script src="app.js"></script>
 </body>
 </html>
